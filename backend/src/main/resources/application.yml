@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: secure-doc-portal-backend
+  datasource:
+    url: jdbc:postgresql://aws-1-ap-south-1.pooler.supabase.com:5432/postgres?sslmode=require
+    username: postgres.xgldytifomazvhspuocv
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+file:
+  upload-dir: ./uploads
+
+jwt:
+  secret: ${JWT_SECRET:YOUR_SUPER_SECRET_KEY_FOR_JWT_SIGNING}
+  expirationMs: 86400000
+
+aws:
+  s3:
+    bucket-name: ${S3_BUCKET_NAME:secure-doc-portal-bucket}
+    presign-duration-minutes: 15
+  credentials:
+    access-key: ${AWS_ACCESS_KEY_ID:AWS_ACCESS_KEY}
+    secret-key: ${AWS_SECRET_ACCESS_KEY:AWS_SECRET_KEY}
+  region: ${AWS_REGION:ap-south-1}

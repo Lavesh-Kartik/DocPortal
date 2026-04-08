@@ -1,0 +1,27 @@
+# Secrets
+.env
+**/.env
+*.pem
+key/
+
+# Deploy scripts/configs (requested to hide)
+deploy/
+
+# Java / Maven
+target/
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Node / Frontend
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.eslintcache
+
+# OS files
+.DS_Store
+Thumbs.db
